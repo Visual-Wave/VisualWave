@@ -2,7 +2,7 @@
 
 텍스트 대본으로 비주얼 노벨을 만드는 Unity 6 패키지입니다.
 
-![시작 장면](site/img/02-smile-markup.png)
+![시작 장면](https://visual-wave.github.io/VisualWave/img/02-smile-markup.png)
 
 - 문서: https://visual-wave.github.io/VisualWave/
 - 설치 (Package Manager의 git URL): `https://github.com/Visual-Wave/VisualWave.git?path=/package`
