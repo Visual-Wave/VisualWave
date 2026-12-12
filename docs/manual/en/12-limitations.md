@@ -4,6 +4,7 @@
 
 - If one `##CH_NAME` line gives a character name in several languages, everything after the first is read wrongly. Dialogue can carry several languages.
 - Scripts are read as files from `StreamingAssets`, so they do not work as they are on Android or WebGL.
+- A `//` memo inside a `Line:` block written over several lines drops everything below it. Put the memo above `Line:`.
 - Running `DenialSkip` throws an exception.
 - A `!GV_` line on its own, outside a choice, is skipped.
 - `CameraEF_` and `PostProcess` have no parsing code. The handler has to read the line itself.

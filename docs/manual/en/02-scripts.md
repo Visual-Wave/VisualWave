@@ -41,10 +41,10 @@ A click runs every command up to the next `Line_` (dialogue) or `BCH` (choice) a
 Dialogue and choices can be split and indented.
 
 ```vwso
+// "Write a long line like this, split up."
 Line:
     00
     ?EF_Typing
-    // "Write a long line like this, split up."
     !LA_KO "긴 대사는 이렇게 나눠 적습니다."
 ```
 
