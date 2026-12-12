@@ -1,0 +1,7 @@
+{
+    "name": "VisualWave.Editor",
+    "rootNamespace": "VisualWave.EditorTools",
+    "references": [ "UnityEngine.UI", "Unity.TextMeshPro" ],
+    "includePlatforms": [ "Editor" ],
+    "autoReferenced": true
+}

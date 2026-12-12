@@ -1,0 +1,5 @@
+{
+  // 이 게임에서 새로 만든 ?EF_ 옵션을 여기에 선언하면 검사기와 AI(MCP)가 알게 됩니다.
+  // 예: { "command": "CH_", "name": "EF_Startle", "summary": "놀라서 두 번 튀기" }
+  "options": []
+}

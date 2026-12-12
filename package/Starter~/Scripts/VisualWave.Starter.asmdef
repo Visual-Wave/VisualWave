@@ -1,0 +1,6 @@
+{
+    "name": "VisualWave.Starter",
+    "rootNamespace": "VisualWave.Starter",
+    "references": [ "UnityEngine.UI", "Unity.TextMeshPro" ],
+    "autoReferenced": true
+}

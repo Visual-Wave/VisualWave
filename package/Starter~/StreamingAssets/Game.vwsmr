@@ -1,0 +1,6 @@
+// 전역 변수와 언어
+#GlobalVariable
+MainCharacterName !Type_String "여행자"
+
+#Language
+LA_KO

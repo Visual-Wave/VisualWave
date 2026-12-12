@@ -1,0 +1,36 @@
+// 리소스 목록. 경로는 Resources 폴더 기준이며 확장자까지 적습니다.
+#BG
+00 VisualWave/Starter/Art/Day.png 낮
+01 VisualWave/Starter/Art/Night.png 밤
+
+#CH
+##CH_DETAIL
+CHSet_1 (660/990)
+##CH_NAME
+CH_00 !LA_KO "하늘"
+##CH_BASIC
+00 00 VisualWave/Starter/Art/Haneul_Idle.png 하늘 기본
+00 01 VisualWave/Starter/Art/Haneul_Smile.png 하늘 웃음
+##CH_NAME
+CH_01 !LA_KO !MainCharacterName
+##CH_BASIC
+01 00 None 주인공
+##CH_NAME
+CH_02 !LA_KO ""
+##CH_BASIC
+02 00 None 나레이션
+
+#LineBG
+00 VisualWave/Starter/LineBackground.prefab 기본 대사창
+
+#SFX
+00 VisualWave/Starter/Audio/Chime.wav 알림음
+
+#CUSTOMEF
+00 VisualWave/Starter/CustomEffect_Black.prefab 검은 화면에서 걷히기
+01 VisualWave/Starter/CustomEffect_White.prefab 흰 화면에서 걷히기
+
+#PRESET
+00 (0.0/0.0/0.0)
+01 (-500.0/0.0/0.0)
+02 (500.0/0.0/0.0)

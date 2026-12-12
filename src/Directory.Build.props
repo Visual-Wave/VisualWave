@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Override on the command line: -p:UnityEditorData=... -p:UnityProject=... -->
+    <UnityEditorData Condition="'$(UnityEditorData)' == ''">C:/Program Files/Unity/Hub/Editor/6000.6.12f1/Editor/Data</UnityEditorData>
+  </PropertyGroup>
+</Project>

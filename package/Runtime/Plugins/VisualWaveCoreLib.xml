@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VisualWaveCoreLib</name>
+    </assembly>
+    <members>
+        <member name="M:VisualWaveCoreLib.SaveDataInterface.TrySaveAsFile">
+            <summary>
+            TrySaveData automatically updates the DateTime information of the currently selected save.
+            </summary>
+        </member>
+        <member name="T:VisualWaveCoreLib.LineMarkup">
+             <summary>
+             The emphasis a scenario line (.vwso) can carry, turned into TextMeshPro rich text:
+            
+               *text*           1.25 times the surrounding font size
+               &lt;#FF8800_text&gt;   colour (#RGB, #RGBA,        -> &lt;color=#FF8800&gt;text&lt;/color&gt;
+                                #RRGGBB or #RRGGBBAA)
+               &lt;32pt_text&gt;      font size (32, or 28.5)     -> &lt;size=32&gt;text&lt;/size&gt;
+            
+             They nest, as in &lt;#FF4040_*very* &lt;40pt_loud&gt;&gt;. A backslash keeps the next character as it
+             is: \* \&lt; \&gt; \\. Anything else that only looks like one - a '&gt;' with nothing open, a '&lt;' that
+             does not start one of the two forms above - stays as written, so ordinary text and the rich text
+             tags already in use pass through untouched. Whatever is left open at the end of the line is
+             closed there.
+            
+             Text Animator's tags pass through whole, also inside the forms above, for the dialogue boxes that
+             animate their text (TextAnimator_TMP): behaviours &lt;wave&gt;..&lt;/wave&gt; (&lt;shake&gt;, &lt;wiggle&gt;,
+             &lt;bounce&gt;, ...), appearances {fade}..{/fade}, and the typewriter's actions &lt;waitfor=0.5&gt; and
+             &lt;speed=0.5&gt;..&lt;/speed&gt;. Texts shown anywhere else take them out with StripAnimatorTags.
+             </summary>
+        </member>
+        <member name="M:VisualWaveCoreLib.LineMarkup.SetAnimatorTagIDs(System.String[])">
+            <summary>
+            Replaces the tags that are passed through as Text Animator's. With none, no tag is.
+            </summary>
+        </member>
+        <member name="M:VisualWaveCoreLib.LineMarkup.StripAnimatorTags(System.String)">
+            <summary>
+            The text without Text Animator's tags, for a text that does not animate (a choice, the backlog,
+            a quote in a popup), where they would show as written.
+            </summary>
+        </member>
+        <member name="M:VisualWaveCoreLib.LineMarkup.TryReadOpening(System.String,System.Int32,System.Int32@,System.String@,VisualWaveCoreLib.LineMarkup.Span@)">
+            <summary>
+            "&lt;#hex_" or "&lt;number pt_" at this point, with how many characters it takes up and the rich
+            text tag it opens.
+            </summary>
+        </member>
+        <member name="M:VisualWaveCoreLib.LineMarkup.AppendLiteral(System.Text.StringBuilder,System.Char)">
+            <summary>
+            An escaped character as itself. A '&lt;' is kept from being read as the start of a tag.
+            </summary>
+        </member>
+        <member name="T:VisualWaveCoreLib.ScenarioOption">
+            <summary>
+            One option of a scenario line, written ?EF_Name or ?EF_Name(argument).
+            </summary>
+        </member>
+        <member name="F:VisualWaveCoreLib.ScenarioOption.Argument">
+            <summary>What stands between the brackets; null when there are none.</summary>
+        </member>
+        <member name="F:VisualWaveCoreLib.ScenarioOption.BIsWellFormed">
+            <summary>False when a bracket is not closed, or something follows the option without a space.</summary>
+        </member>
+        <member name="T:VisualWaveCoreLib.ScenarioOptionReader">
+             <summary>
+             Reads every ?EF_ option of a scenario line. The command parsers keep only the first one, in their
+             Option field; what each option means is up to the game.
+            
+             Options are written before a line's first text, so nothing from the first !LA_ or !GV_ on is read:
+             what is said may hold anything.
+             </summary>
+        </member>
+        <member name="M:VisualWaveCoreLib.ScenarioOptionReader.TryRead(System.String,System.String,VisualWaveCoreLib.ScenarioOption@)">
+            <param name="name">The option's name without ?EF_.</param>
+        </member>
+        <member name="M:VisualWaveCoreLib.ScenarioOptionReader.Has(System.String,System.String)">
+            <param name="name">The option's name without ?EF_.</param>
+        </member>
+        <!-- Badly formed XML comment ignored for member "F:VisualWaveCoreLib.ScenarioTokenParser.BranchCommand.ConditionType.LeftIsLessThenRight" -->
+        <member name="F:VisualWaveCoreLib.ScenarioTokenParser.BranchCommand.ConditionType.LeftIsGreaterThenRight">
+            <summary>
+            >
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "F:VisualWaveCoreLib.ScenarioTokenParser.BranchCommand.ConditionType.LeftIsLessOrEqualThenRight" -->
+        <member name="F:VisualWaveCoreLib.ScenarioTokenParser.BranchCommand.ConditionType.LeftIsGreaterOrEqualThenRight">
+            <summary>
+            >=
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,16 @@
+// 시작 장면
+SS#Prologue_00
+
+BG_00
+CH_00_00 ?PS_00
+Line_00 ?EF_Typing !LA_KO "안녕! 여기는 Visual Wave 시작 장면이야."
+SFX_00
+CH_00_01 ?PS_00
+Line_00 ?EF_Typing !LA_KO "<#FFD27A_화면을 클릭>하면 다음 대사로 넘어가."
+Line_01 ?EF_Typing !LA_KO "내 이름은 [Player]. .vwsmr에서 바꿀 수 있어."
+CH_00_00 ?PS_00 ?EF_Hop
+Line_00 ?EF_Typing !LA_KO "이제 어디로 갈까?"
+BCH ?JMP_Night_00 !LA_KO "밤 장면으로 간다"
+BCH ?JMP_Prologue_00 !LA_KO "처음부터 다시 본다"
+
+ES

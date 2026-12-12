@@ -1,0 +1,18 @@
+{
+  "name": "com.visual-wave.visualwave",
+  "displayName": "Visual Wave",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Script-driven visual novel framework: .vwso scenario files, swappable screen handlers, one-click project setup and an MCP server for AI-assisted development.",
+  "keywords": ["visual novel", "dialogue", "scenario", "mcp"],
+  "license": "MIT",
+  "author": { "name": "Visual-Wave", "url": "https://github.com/Visual-Wave" },
+  "documentationUrl": "https://visual-wave.github.io/VisualWave/",
+  "changelogUrl": "https://github.com/Visual-Wave/VisualWave/blob/main/package/CHANGELOG.md",
+  "licensesUrl": "https://github.com/Visual-Wave/VisualWave/blob/main/LICENSE",
+  "repository": { "type": "git", "url": "https://github.com/Visual-Wave/VisualWave.git", "directory": "package" },
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  }
+}

@@ -1,0 +1,15 @@
+// 두 번째 장면
+SS#Night_00
+
+CustomEF_00
+BG_01
+CH_00_01 ?PS_00
+Line_00 ?EF_Typing !LA_KO "장면은 파일을 나눠 적을 수 있어."
+CH_00_00 ?PS_00 ?EF_Shiver
+Line_00 ?EF_Typing !LA_KO "...밤이 되니 조금 춥네."
+CH_00_00 ?PS_01
+Line_00 ?EF_Typing !LA_KO "위치는 ?PS_ 번호로 바꿔."
+DCH_00
+Line_02 ?EF_Typing !LA_KO "여기까지가 시작용 장면입니다."
+
+ES

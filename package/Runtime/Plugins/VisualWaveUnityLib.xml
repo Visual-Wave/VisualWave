@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VisualWaveUnityLib</name>
+    </assembly>
+    <members>
+        <member name="T:VisualWaveUnityLib.CGFocusBlendImage">
+            <summary>The incoming video crop fades in from left to right, independently of the canvas resolution.</summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.CGFocusSequence">
+            <summary>Intro shots of a looping CG. Points use normalized source coordinates measured from the top left.</summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.DirectingTextures">
+            <summary>
+            Textures the directing effects draw with, generated once in code so the effects need no art assets.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.DirectingTextures.Streak">
+            <summary>
+            A thin horizontal band of light, brightest along its middle and fading out towards both ends.
+            The flash that runs across the screen as choices come up.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.DirectingTextures.Vignette">
+            <summary>
+            Dark rounded edges that soften towards a clear middle, the frame a remembered scene sits in.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.DirectingTextures.FeatherHorizontal">
+            <summary>
+            White, solid at its left edge and fading smoothly to nothing at its right. Tinted and flipped as
+            needed, it is the soft edge a sliding cover trails behind it.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.DirectingTextures.FeatherVertical">
+            <summary>
+            White, solid at its top edge and fading smoothly to nothing at its bottom.
+            </summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.ShakeType">
+            <summary>
+            The kinds of one-off shake a scenario line can ask a character or a background for.
+            </summary>
+        </member>
+        <member name="F:VisualWaveUnityLib.ShakeType.Shiver">
+            <summary>
+            A quick diagonal shudder that dies away fast, a flinch of surprise.
+            </summary>
+        </member>
+        <member name="F:VisualWaveUnityLib.ShakeType.Sway">
+            <summary>
+            A slow rock from side to side, easing in and out.
+            </summary>
+        </member>
+        <member name="F:VisualWaveUnityLib.ShakeType.Hop">
+            <summary>
+            A startled jump upwards that lands with a couple of smaller bounces.
+            </summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.ShakeMotion">
+            <summary>
+            Plays one shake at a time and reports where the shaken thing should sit, as an offset measured in
+            that shake's own amplitude. The caller scales it to whatever units it works in, world units for a
+            character sprite and pixels for a background.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.ShakeMotion.BIsPlaying">
+            <summary>
+            Whether a shake is still going.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.ShakeMotion.CurType">
+            <summary>
+            The shake currently playing, or None.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeMotion.ParseOption(System.String@)">
+            <summary>
+            Finds which shake a scenario line asks for, if any: ?EF_Shiver, ?EF_Sway or ?EF_Hop after a
+            command, e.g. CH_04_00 ?PS_13 ?EF_Shiver.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeMotion.Play(VisualWaveUnityLib.ShakeType@)">
+            <summary>
+            Starts a shake from the beginning, replacing any shake already going.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeMotion.Play(VisualWaveUnityLib.ShakeType@,System.Single@)">
+            <summary>
+            Starts a shake played faster or slower than its own pace. 2 runs it at double speed, over half
+            the time.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeMotion.Advance(System.Single@)">
+            <summary>
+            Moves the shake on by a frame and returns the offset for it, in units of the shake's amplitude.
+            Neither axis ever goes past <see cref="M:VisualWaveUnityLib.ShakeMotion.GetEnvelope"/> of the same frame.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeMotion.GetEnvelope">
+            <summary>
+            How far, at most, the shake can reach right now, from 0 to 1. A background uses it to scale up
+            just enough that the shake never shows an edge.
+            </summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.ShakeAmplitudes">
+            <summary>
+            How far each kind of shake reaches, in whatever units the shaken thing is placed in.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeAmplitudes.GetMaxReach">
+            <summary>
+            The furthest any of the shakes can reach along each axis. The diagonal shudder leans at the same
+            angle as in <see cref="T:VisualWaveUnityLib.ShakeMotion"/>.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.ShakeAmplitudes.ApplyFallbacks(System.Single@,System.Single@,System.Single@)">
+            <summary>
+            Fills in any amplitude left at zero.
+            </summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.PortraitFrame">
+            <summary>
+            Frames a character's standing picture in a round portrait. The pictures share one canvas size but
+            each character stands in it a little differently, so the picture is placed by where its head is: the
+            head centred across the portrait and its top a set share of the way down.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.PortraitFrame.Frame(UnityEngine.UI.Image,System.Single)">
+            <summary>
+            Moves image within its parent (the round mask) so the head sits centred, its top headTopRate of
+            the mask's height below the mask's top. The image keeps its size, so the zoom stays as designed.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.PortraitFrame.GetHead(UnityEngine.Sprite)">
+            <summary>
+            Where the head is, as shares of the picture: x across from the left to the head's middle, y down
+            from the top to the top of the head. Read once per picture from its outline.
+            </summary>
+        </member>
+        <member name="T:VisualWaveUnityLib.SceneFader">
+             <summary>
+             The move from one scene to the next through black: the screen goes dark, the next scene is
+             loaded behind it, a short beat, and the screen comes up on it.
+            
+             A screen-wide black image on a canvas that outlives the scene change, which also takes the clicks
+             while it is up so nothing is pressed mid-way. On unscaled time, so a paused game still moves.
+             </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.SceneFader.SortingOrder">
+            <summary>
+            Where the black sits among the overlay canvases. Set before the first fade; keep it under
+            whatever has to stay usable during one, a pause menu for instance.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.SceneFader.BIsBusy">
+            <summary>
+            Fading out, or black, or fading in: the screen is not to be pressed.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SceneFader.LoadScene(System.String)">
+            <summary>
+            To black, then the scene, then back up on it.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SceneFader.Run(System.Action)">
+            <summary>
+            To black, then whatever loads the next scene (the loading screen, say), then back up on
+            whichever scene comes in next.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SceneFader.FadeOut">
+            <summary>
+            Only the fade to black, for a caller that brings in the next scene itself once it is dark.
+            The fade back up still follows the next scene load.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SceneFader.FadeOutInPlace">
+            <summary>
+            To black over the scene as it is, for something done in the scene behind it (going back to an
+            earlier line, say). FadeInInPlace brings the screen back up.
+            </summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SceneFader.FadeInInPlace">
+            <summary>
+            Back up from FadeOutInPlace's black, after the same short beat as after a scene change.
+            </summary>
+        </member>
+    </members>
+</doc>
