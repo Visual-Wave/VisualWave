@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-12
+
+- 별도 DLL이던 `CommonUtilLib`를 없애고, 쓰던 싱글턴 코드를 Visual Wave 라이브러리 안으로 옮겼습니다. 동작은 같습니다.
+- `ChiefVisualWaveManager`의 기반 클래스가 `VisualWaveUnityLib.SingleTonForGameObject<T>`로 바뀌었습니다.
+
 ## 1.0.0 - 2026-12-12
 
 첫 공개 버전입니다.

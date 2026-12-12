@@ -17,7 +17,6 @@
 | `src/VisualWaveServer/` | 언어 서버 겸 MCP 서버 |
 | `docs/manual/` | 매뉴얼. 웹사이트와 MCP 서버가 함께 씁니다 |
 | `site/`, `tools/build_site.py` | 문서 사이트 |
-| `lib/` | 소스 없이 바이너리로만 포함하는 `CommonUtilLib.dll` |
 
 ## 빌드
 

@@ -11,7 +11,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../VisualWaveCoreLib/VisualWaveCoreLib.csproj" />
-    <Reference Include="CommonUtilLib" HintPath="../../lib/CommonUtilLib.dll" Private="false" />
     <Reference Include="$(UnityEditorData)/Managed/UnityEngine/UnityEngine*.dll" Private="false" />
     <!-- uGUI is compiled inside a Unity project: pass -p:UnityProject=<any project that has com.unity.ugui> -->
     <Reference Include="UnityEngine.UI" HintPath="$(UnityProject)/Library/ScriptAssemblies/UnityEngine.UI.dll" Private="false" />

@@ -4,6 +4,11 @@
         <name>VisualWaveCoreLib</name>
     </assembly>
     <members>
+        <member name="T:VisualWaveCoreLib.SingleTon`1">
+            <summary>
+            Lazily created single instance of a plain class.
+            </summary>
+        </member>
         <member name="M:VisualWaveCoreLib.SaveDataInterface.TrySaveAsFile">
             <summary>
             TrySaveData automatically updates the DateTime information of the currently selected save.

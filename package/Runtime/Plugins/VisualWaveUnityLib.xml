@@ -119,6 +119,18 @@
             Fills in any amplitude left at zero.
             </summary>
         </member>
+        <member name="T:VisualWaveUnityLib.SingleTonForGameObject`1">
+            <summary>
+            Component reached through one static reference. The component registers itself with
+            SetInstance, the latest registration wins, and nothing is cleared when it is destroyed.
+            </summary>
+        </member>
+        <member name="P:VisualWaveUnityLib.SingleTonForGameObject`1.Instance">
+            <summary>The registered instance. Throws when there is none.</summary>
+        </member>
+        <member name="M:VisualWaveUnityLib.SingleTonForGameObject`1.Dispose">
+            <summary>Forgets the registered instance, then releases this component's resources.</summary>
+        </member>
         <member name="T:VisualWaveUnityLib.PortraitFrame">
             <summary>
             Frames a character's standing picture in a round portrait. The pictures share one canvas size but
