@@ -1,0 +1,179 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Write a script in Notepad and it plays as a visual&nbsp;novel</h1>
+      <p>A Unity 6 package. Dialogue lives in text files, pictures in folders, and effects in C# code.</p>
+      <a class="button" href="getting-started.html">Install it</a>
+      <div class="address">
+        <code id="git-url">https://github.com/Visual-Wave/VisualWave.git?path=/package</code>
+        <button type="button" class="copy" data-copy="git-url" hidden>Copy address</button>
+      </div>
+    </div>
+    <figure>
+      <img src="img/02-smile-markup.png" width="1920" height="1080" fetchpriority="high" alt="A smiling character and a dialogue box with part of the text in yellow">
+      <figcaption>The starter scene that comes with the package (its text is Korean)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band-alt" id="lines">
+  <div class="container">
+    <h2>One command, one picture</h2>
+    <p>Pick an item to see the screen its script really produces.</p>
+    <div class="viewer" data-viewer>
+      <div class="step">
+        <h3>Set the scene</h3>
+        <pre data-lang="vwso">BG_00
+CH_00_00 ?PS_00
+// "Hi! This is the Visual Wave starter scene."
+Line_00 ?EF_Typing !LA_KO "안녕! 여기는 Visual Wave 시작 장면이야."</pre>
+        <figure><img src="img/01-first-line.png" width="1920" height="1080" alt="A character in a room by day, with the first line"></figure>
+      </div>
+      <div class="step">
+        <h3>New face, coloured text</h3>
+        <pre data-lang="vwso">SFX_00
+CH_00_01 ?PS_00
+// "Click the screen to go to the next line."
+Line_00 ?EF_Typing !LA_KO "&lt;#FFD27A_화면을 클릭&gt;하면 다음 대사로 넘어가."</pre>
+        <figure><img src="img/02-smile-markup.png" width="1920" height="1080" alt="The character smiling, with only the words for 'click the screen' in yellow"></figure>
+      </div>
+      <div class="step">
+        <h3>Use the player’s name</h3>
+        <pre data-lang="vwso">// "My name is [Player]. You can change it in the .vwsmr."
+Line_01 ?EF_Typing !LA_KO "내 이름은 [Player]. .vwsmr에서 바꿀 수 있어."</pre>
+        <figure><img src="img/03-player-name.png" width="1920" height="1080" alt="A line with the name 여행자 (traveller) in place of [Player]"></figure>
+      </div>
+      <div class="step">
+        <h3>Branch with choices</h3>
+        <pre data-lang="vwso">// "Go to the night scene"
+BCH ?JMP_Night_00 !LA_KO "밤 장면으로 간다"
+// "Start over from the beginning"
+BCH ?JMP_Prologue_00 !LA_KO "처음부터 다시 본다"</pre>
+        <figure><img src="img/05-choices.png" width="1920" height="1080" alt="Two choice buttons above the dialogue box"></figure>
+      </div>
+      <div class="step">
+        <h3>Fade from black into night</h3>
+        <pre data-lang="vwso">CustomEF_00
+BG_01</pre>
+        <figure><img src="img/06-fade-to-night.png" width="1920" height="1080" alt="The night background appearing as the black screen fades"></figure>
+      </div>
+      <div class="step">
+        <h3>Move a character</h3>
+        <pre data-lang="vwso">CH_00_00 ?PS_01
+// "Change the position with a ?PS_ number."
+Line_00 ?EF_Typing !LA_KO "위치는 ?PS_ 번호로 바꿔."</pre>
+        <figure><img src="img/09-moved.png" width="1920" height="1080" alt="A night scene with the character moved to the left"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="container">
+    <h2>Each role opens different files</h2>
+    <div class="role">
+      <div>
+        <h3>Writers</h3>
+        <p>Write the story in <code>.vwso</code> files. No Unity knowledge needed.</p>
+        <ul>
+          <li><a href="scripts.html">Script files</a></li>
+          <li><a href="dialogue.html">Dialogue</a></li>
+          <li><a href="choices.html">Choices and branches</a></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="codeblock"><pre data-lang="vwso">// The second choice appears only when affinity is 3 or more
+// "I'll help"
+BCH:
+    ?JMP_Kind_00
+    !GV_Affinity_Plus_"1"
+    !LA_KO "도와준다"
+// "Ask about the secret"
+BCH ?CD_[!GV_Affinity &gt;= "3"] ?JMP_Secret_00 !LA_KO "비밀을 묻는다"</pre></div>
+      </figure>
+    </div>
+    <div class="role">
+      <div>
+        <h3>Artists</h3>
+        <p>Drop a PNG into the folder, give it a number in the list, and scripts can call it.</p>
+        <ul>
+          <li><a href="characters.html">Characters</a></li>
+          <li><a href="backgrounds-and-effects.html">Backgrounds, CG, effects, sound</a></li>
+          <li><a href="resources.html">Resource list</a></li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="wide">
+          <figure><img src="img/art-day.png" width="1920" height="1080" alt="Starter day background"><figcaption>Backgrounds 1920 × 1080</figcaption></figure>
+          <figure><img src="img/art-night.png" width="1920" height="1080" alt="Starter night background"></figure>
+        </div>
+        <figure class="portrait"><img src="img/art-idle.png" width="600" height="900" alt="The starter character, default expression"><figcaption>Characters 600 × 900</figcaption></figure>
+        <figure class="portrait"><img src="img/art-smile.png" width="600" height="900" alt="The starter character, smiling"><figcaption>PNG with transparency</figcaption></figure>
+      </div>
+    </div>
+    <div class="role">
+      <div>
+        <h3>Programmers</h3>
+        <p>Build effects by inheriting the handlers. All the starter code is yours to change.</p>
+        <ul>
+          <li><a href="handlers.html">Writing handlers</a></li>
+          <li><a href="runtime-api.html">Runtime API</a></li>
+          <li><a href="custom-options.html">Custom options</a></li>
+        </ul>
+      </div>
+      <figure><a href="img/editor-play.png"><img src="img/editor-play.png" width="1927" height="931" alt="The Unity editor: the game view, handlers in order in the Hierarchy, and the Inspector" loading="lazy"></a></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="install">
+  <div class="container">
+    <h2>From an empty project to playing</h2>
+    <div class="install">
+      <ol>
+        <li>In the Package Manager, choose <strong>Install package from git URL</strong> and enter the address above.</li>
+        <li>Choose <strong>VisualWave &gt; Setup Project</strong>. It creates the handlers, the starter scene and the AI settings.</li>
+        <li>Open <code>VisualWaveStarter.unity</code> and press Play.</li>
+      </ol>
+      <figure>
+        <a href="img/editor-project.png"><img src="img/editor-project.png" width="1927" height="931" alt="Handler prefabs in the Project window after setup" loading="lazy"></a>
+        <figcaption>The handler folder after setup</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="container">
+    <h2>Hand the manual to your AI</h2>
+    <p>Setup also registers an MCP server. The AI reads this manual (the server’s copy is Korean), looks up the numbers that exist and checks the scripts it writes.</p>
+    <div class="ask">
+      <ul class="prompts">
+        <li>“Write a scene where someone shares a worry at a café.”</li>
+        <li>“Show a secret choice when affinity is 3 or more.”</li>
+        <li>“Check the scripts for errors.”</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Tools the AI uses</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>read_manual</code>, <code>search_manual</code></td><td>Read and search the manual</td></tr>
+            <tr><td><code>get_syntax</code></td><td>Look up command syntax</td></tr>
+            <tr><td><code>list_resources</code>, <code>list_scenes</code></td><td>See which numbers and scenes exist</td></tr>
+            <tr><td><code>check_scripts</code></td><td>Check the scripts</td></tr>
+          </tbody>
+        </table>
+        <p><a href="ai-mcp.html">Set up the AI assistant</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="manual">
+  <div class="container">
+    <h2>Manual</h2>
+    <ul class="index">
+<!-- manual-index -->
+    </ul>
+  </div>
+</section>

@@ -1,4 +1,7 @@
 (function () {
+  // Words that depend on the page language are data attributes on <html>.
+  var words = document.documentElement.dataset;
+
   // Copy buttons. The label changes only after the clipboard accepted the text.
   document.querySelectorAll('[data-copy]').forEach(function (button) {
     button.hidden = !navigator.clipboard;
@@ -6,8 +9,8 @@
       var source = document.getElementById(button.dataset.copy);
       var label = button.textContent;
       navigator.clipboard.writeText(source.textContent).then(
-        function () { button.textContent = '복사했습니다'; },
-        function () { button.textContent = '복사하지 못했습니다'; }
+        function () { button.textContent = words.copied; },
+        function () { button.textContent = words.copyFailed; }
       ).then(function () {
         setTimeout(function () { button.textContent = label; }, 1600);
       });
@@ -78,7 +81,7 @@
       if (!hits.length) {
         var none = document.createElement('li');
         none.className = 'none';
-        none.textContent = '"' + input.value.trim() + '"에 해당하는 항목이 없습니다. 명령 이름(CH_, BCH)으로 찾아 보세요.';
+        none.textContent = words.noResults.replace('{q}', input.value.trim());
         results.appendChild(none);
       }
       results.hidden = false;
@@ -90,6 +93,20 @@
     });
     document.addEventListener('click', function (event) {
       if (!event.target.closest('.search')) results.hidden = true;
+    });
+  }
+
+  // The language menu closes like any other menu.
+  var languages = document.querySelector('.lang');
+  if (languages) {
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && languages.open) {
+        languages.open = false;
+        languages.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', function (event) {
+      if (!languages.contains(event.target)) languages.open = false;
     });
   }
 

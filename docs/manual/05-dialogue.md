@@ -44,4 +44,4 @@ CH_02 !LA_KO ""
 
 ## 다른 언어
 
-`!LA_EN "..."`을 덧붙여 적고, 게임 코드에서 `StarterKit.Language = "EN"`으로 바꿉니다. 캐릭터 이름은 현재 한 언어만 올바르게 읽습니다. 자세한 내용은 [제한 사항](12-limitations.md)을 보세요.
+`.vwsmr`의 `#Language`에 `LA_EN`을 적고, 대사 줄에 `!LA_EN "..."`을 덧붙인 뒤, 게임 코드에서 `StarterKit.Language = "EN"`으로 바꿉니다. 캐릭터 이름은 현재 한 언어만 올바르게 읽습니다. 자세한 내용은 [제한 사항](12-limitations.md)을 보세요.

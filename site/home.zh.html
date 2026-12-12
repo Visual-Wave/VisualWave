@@ -1,0 +1,179 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>记事本里的剧本，直接就是视觉小说</h1>
+      <p>Unity 6 的包。台词放在文本文件里，图片放在文件夹里，演出写在 C# 代码里。</p>
+      <a class="button" href="getting-started.html">开始安装</a>
+      <div class="address">
+        <code id="git-url">https://github.com/Visual-Wave/VisualWave.git?path=/package</code>
+        <button type="button" class="copy" data-copy="git-url" hidden>复制地址</button>
+      </div>
+    </div>
+    <figure>
+      <img src="img/02-smile-markup.png" width="1920" height="1080" fetchpriority="high" alt="微笑的角色，以及只有部分文字为黄色的对话框">
+      <figcaption>随包附带的起始场景（文字为韩语）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band-alt" id="lines">
+  <div class="container">
+    <h2>一行剧本，一个画面</h2>
+    <p>点击条目，可以看到这几行剧本实际生成的画面。</p>
+    <div class="viewer" data-viewer>
+      <div class="step">
+        <h3>铺上背景，让角色登场</h3>
+        <pre data-lang="vwso">BG_00
+CH_00_00 ?PS_00
+// “你好！这里是 Visual Wave 的起始场景。”
+Line_00 ?EF_Typing !LA_KO "안녕! 여기는 Visual Wave 시작 장면이야."</pre>
+        <figure><img src="img/01-first-line.png" width="1920" height="1080" alt="站在白天房间背景前的角色和第一句台词"></figure>
+      </div>
+      <div class="step">
+        <h3>更换表情，给文字上色</h3>
+        <pre data-lang="vwso">SFX_00
+CH_00_01 ?PS_00
+// “点击画面就会进入下一句台词。”
+Line_00 ?EF_Typing !LA_KO "&lt;#FFD27A_화면을 클릭&gt;하면 다음 대사로 넘어가."</pre>
+        <figure><img src="img/02-smile-markup.png" width="1920" height="1080" alt="角色变为微笑，只有“点击画面”几个字是黄色"></figure>
+      </div>
+      <div class="step">
+        <h3>把主角名字放进台词</h3>
+        <pre data-lang="vwso">// “我的名字是 [Player]，可以在 .vwsmr 里修改。”
+Line_01 ?EF_Typing !LA_KO "내 이름은 [Player]. .vwsmr에서 바꿀 수 있어."</pre>
+        <figure><img src="img/03-player-name.png" width="1920" height="1080" alt="[Player] 处填入了名字 여행자（旅人）的台词"></figure>
+      </div>
+      <div class="step">
+        <h3>用选项分支</h3>
+        <pre data-lang="vwso">// “去夜晚场景”
+BCH ?JMP_Night_00 !LA_KO "밤 장면으로 간다"
+// “从头再看一遍”
+BCH ?JMP_Prologue_00 !LA_KO "처음부터 다시 본다"</pre>
+        <figure><img src="img/05-choices.png" width="1920" height="1080" alt="对话框上方出现两个选项按钮"></figure>
+      </div>
+      <div class="step">
+        <h3>从黑屏过渡到夜晚</h3>
+        <pre data-lang="vwso">CustomEF_00
+BG_01</pre>
+        <figure><img src="img/06-fade-to-night.png" width="1920" height="1080" alt="黑屏褪去，夜晚背景正在显现"></figure>
+      </div>
+      <div class="step">
+        <h3>移动位置</h3>
+        <pre data-lang="vwso">CH_00_00 ?PS_01
+// “位置用 ?PS_ 编号来改。”
+Line_00 ?EF_Typing !LA_KO "위치는 ?PS_ 번호로 바꿔."</pre>
+        <figure><img src="img/09-moved.png" width="1920" height="1080" alt="角色移到画面左侧的夜晚场景"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="container">
+    <h2>分工不同，打开的文件也不同</h2>
+    <div class="role">
+      <div>
+        <h3>策划</h3>
+        <p>在 <code>.vwso</code> 文件中写故事。不懂 Unity 也可以。</p>
+        <ul>
+          <li><a href="scripts.html">剧本文件</a></li>
+          <li><a href="dialogue.html">对话</a></li>
+          <li><a href="choices.html">选项与分支</a></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="codeblock"><pre data-lang="vwso">// 第二个选项只在好感度达到 3 时显示
+// “帮忙”
+BCH:
+    ?JMP_Kind_00
+    !GV_Affinity_Plus_"1"
+    !LA_KO "도와준다"
+// “询问秘密”
+BCH ?CD_[!GV_Affinity &gt;= "3"] ?JMP_Secret_00 !LA_KO "비밀을 묻는다"</pre></div>
+      </figure>
+    </div>
+    <div class="role">
+      <div>
+        <h3>美术</h3>
+        <p>把 PNG 放进文件夹，在列表中写上编号，剧本里就能调用。</p>
+        <ul>
+          <li><a href="characters.html">角色</a></li>
+          <li><a href="backgrounds-and-effects.html">背景、CG、效果、声音</a></li>
+          <li><a href="resources.html">资源列表</a></li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="wide">
+          <figure><img src="img/art-day.png" width="1920" height="1080" alt="起始项目的白天背景"><figcaption>背景 1920 × 1080</figcaption></figure>
+          <figure><img src="img/art-night.png" width="1920" height="1080" alt="起始项目的夜晚背景"></figure>
+        </div>
+        <figure class="portrait"><img src="img/art-idle.png" width="600" height="900" alt="起始角色的默认表情"><figcaption>角色 600 × 900</figcaption></figure>
+        <figure class="portrait"><img src="img/art-smile.png" width="600" height="900" alt="起始角色的微笑表情"><figcaption>透明背景 PNG</figcaption></figure>
+      </div>
+    </div>
+    <div class="role">
+      <div>
+        <h3>程序员</h3>
+        <p>继承处理器来制作演出。起始代码全部可以改写。</p>
+        <ul>
+          <li><a href="handlers.html">编写处理器</a></li>
+          <li><a href="runtime-api.html">运行时 API</a></li>
+          <li><a href="custom-options.html">自定义选项</a></li>
+        </ul>
+      </div>
+      <figure><a href="img/editor-play.png"><img src="img/editor-play.png" width="1927" height="931" alt="Unity 编辑器的游戏画面、按顺序排列着处理器的 Hierarchy 窗口和 Inspector" loading="lazy"></a></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="install">
+  <div class="container">
+    <h2>从空项目到播放</h2>
+    <div class="install">
+      <ol>
+        <li>在 Package Manager 的 <strong>Install package from git URL</strong> 中填入上面的地址。</li>
+        <li>点击菜单 <strong>VisualWave &gt; Setup Project</strong>，会生成处理器、起始场景和 AI 设置。</li>
+        <li>打开 <code>VisualWaveStarter.unity</code>，按下 Play。</li>
+      </ol>
+      <figure>
+        <a href="img/editor-project.png"><img src="img/editor-project.png" width="1927" height="931" alt="设置完成后，Project 窗口中生成的处理器预制体" loading="lazy"></a>
+        <figcaption>设置完成后的处理器文件夹</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="container">
+    <h2>把手册交给 AI</h2>
+    <p>设置时会同时登记 MCP 服务器。AI 阅读本手册（服务器内为韩语版）、确认现有编号，并检查自己写的剧本。</p>
+    <div class="ask">
+      <ul class="prompts">
+        <li>“写一个在咖啡馆倾诉烦恼的场景。”</li>
+        <li>“好感度达到 3 时显示隐藏选项。”</li>
+        <li>“检查剧本里有没有错误。”</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">AI 使用的工具</th><th scope="col">作用</th></tr></thead>
+          <tbody>
+            <tr><td><code>read_manual</code>, <code>search_manual</code></td><td>阅读和搜索手册</td></tr>
+            <tr><td><code>get_syntax</code></td><td>查看命令语法</td></tr>
+            <tr><td><code>list_resources</code>, <code>list_scenes</code></td><td>查看可用的编号和场景</td></tr>
+            <tr><td><code>check_scripts</code></td><td>检查剧本</td></tr>
+          </tbody>
+        </table>
+        <p><a href="ai-mcp.html">查看 AI 助手设置</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="manual">
+  <div class="container">
+    <h2>手册</h2>
+    <ul class="index">
+<!-- manual-index -->
+    </ul>
+  </div>
+</section>

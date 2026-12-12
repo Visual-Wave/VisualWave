@@ -4,7 +4,7 @@
 
 ![시작 장면](https://visual-wave.github.io/VisualWave/img/02-smile-markup.png)
 
-- 문서: https://visual-wave.github.io/VisualWave/
+- 문서: [한국어](https://visual-wave.github.io/VisualWave/) · [English](https://visual-wave.github.io/VisualWave/en/) · [日本語](https://visual-wave.github.io/VisualWave/ja/) · [简体中文](https://visual-wave.github.io/VisualWave/zh/)
 - 설치 (Package Manager의 git URL): `https://github.com/Visual-Wave/VisualWave.git?path=/package`
 
 ## 저장소 구조

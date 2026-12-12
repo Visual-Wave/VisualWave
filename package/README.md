@@ -19,7 +19,10 @@ https://github.com/Visual-Wave/VisualWave.git?path=/package
 
 ## 문서
 
-https://visual-wave.github.io/VisualWave/
+- 한국어: https://visual-wave.github.io/VisualWave/
+- English: https://visual-wave.github.io/VisualWave/en/
+- 日本語: https://visual-wave.github.io/VisualWave/ja/
+- 简体中文: https://visual-wave.github.io/VisualWave/zh/
 
 ## 라이선스
 

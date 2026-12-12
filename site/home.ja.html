@@ -1,0 +1,179 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>メモ帳の台本が、そのままノベルゲームに</h1>
+      <p>Unity 6 用のパッケージです。セリフはテキストファイルに、絵はフォルダーに、演出は C# のコードに置きます。</p>
+      <a class="button" href="getting-started.html">インストールする</a>
+      <div class="address">
+        <code id="git-url">https://github.com/Visual-Wave/VisualWave.git?path=/package</code>
+        <button type="button" class="copy" data-copy="git-url" hidden>アドレスをコピー</button>
+      </div>
+    </div>
+    <figure>
+      <img src="img/02-smile-markup.png" width="1920" height="1080" fetchpriority="high" alt="笑顔のキャラクターと、一部の文字だけが黄色いセリフ欄">
+      <figcaption>インストールすると一緒に入る開始シーン（文章は韓国語）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band band-alt" id="lines">
+  <div class="container">
+    <h2>台本の 1 行と、1 つの画面</h2>
+    <p>項目を押すと、その行が作る実際の画面が表示されます。</p>
+    <div class="viewer" data-viewer>
+      <div class="step">
+        <h3>背景と人物を出す</h3>
+        <pre data-lang="vwso">BG_00
+CH_00_00 ?PS_00
+// 「こんにちは！ここは Visual Wave の開始シーンだよ。」
+Line_00 ?EF_Typing !LA_KO "안녕! 여기는 Visual Wave 시작 장면이야."</pre>
+        <figure><img src="img/01-first-line.png" width="1920" height="1080" alt="昼の部屋の背景の前に立つキャラクターと最初のセリフ"></figure>
+      </div>
+      <div class="step">
+        <h3>表情を変えて文字に色を付ける</h3>
+        <pre data-lang="vwso">SFX_00
+CH_00_01 ?PS_00
+// 「画面をクリックすると次のセリフに進むよ。」
+Line_00 ?EF_Typing !LA_KO "&lt;#FFD27A_화면을 클릭&gt;하면 다음 대사로 넘어가."</pre>
+        <figure><img src="img/02-smile-markup.png" width="1920" height="1080" alt="笑顔に変わり、「画面をクリック」の部分だけが黄色い画面"></figure>
+      </div>
+      <div class="step">
+        <h3>主人公の名前をセリフに入れる</h3>
+        <pre data-lang="vwso">// 「私の名前は [Player]。.vwsmr で変えられるよ。」
+Line_01 ?EF_Typing !LA_KO "내 이름은 [Player]. .vwsmr에서 바꿀 수 있어."</pre>
+        <figure><img src="img/03-player-name.png" width="1920" height="1080" alt="[Player] の位置に 여행자（旅人）という名前が入ったセリフ"></figure>
+      </div>
+      <div class="step">
+        <h3>選択肢で分かれる</h3>
+        <pre data-lang="vwso">// 「夜のシーンへ行く」
+BCH ?JMP_Night_00 !LA_KO "밤 장면으로 간다"
+// 「最初からもう一度見る」
+BCH ?JMP_Prologue_00 !LA_KO "처음부터 다시 본다"</pre>
+        <figure><img src="img/05-choices.png" width="1920" height="1080" alt="セリフ欄の上に 2 つの選択肢ボタンが出た画面"></figure>
+      </div>
+      <div class="step">
+        <h3>黒い画面から夜へ切り替える</h3>
+        <pre data-lang="vwso">CustomEF_00
+BG_01</pre>
+        <figure><img src="img/06-fade-to-night.png" width="1920" height="1080" alt="黒い画面が消えて夜の背景が現れる途中"></figure>
+      </div>
+      <div class="step">
+        <h3>立ち位置を移す</h3>
+        <pre data-lang="vwso">CH_00_00 ?PS_01
+// 「位置は ?PS_ の番号で変えてね。」
+Line_00 ?EF_Typing !LA_KO "위치는 ?PS_ 번호로 바꿔."</pre>
+        <figure><img src="img/09-moved.png" width="1920" height="1080" alt="キャラクターが画面の左へ移った夜のシーン"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="container">
+    <h2>担当によって開くファイルが違います</h2>
+    <div class="role">
+      <div>
+        <h3>プランナー</h3>
+        <p><code>.vwso</code> ファイルに物語を書きます。Unity を知らなくてもかまいません。</p>
+        <ul>
+          <li><a href="scripts.html">台本ファイル</a></li>
+          <li><a href="dialogue.html">セリフ</a></li>
+          <li><a href="choices.html">選択肢と分岐</a></li>
+        </ul>
+      </div>
+      <figure>
+        <div class="codeblock"><pre data-lang="vwso">// 2 つ目の選択肢は好感度が 3 以上のときだけ表示
+// 「手伝う」
+BCH:
+    ?JMP_Kind_00
+    !GV_Affinity_Plus_"1"
+    !LA_KO "도와준다"
+// 「秘密をたずねる」
+BCH ?CD_[!GV_Affinity &gt;= "3"] ?JMP_Secret_00 !LA_KO "비밀을 묻는다"</pre></div>
+      </figure>
+    </div>
+    <div class="role">
+      <div>
+        <h3>アーティスト</h3>
+        <p>PNG をフォルダーに入れて一覧に番号を書けば、台本から呼び出せます。</p>
+        <ul>
+          <li><a href="characters.html">キャラクター</a></li>
+          <li><a href="backgrounds-and-effects.html">背景、CG、演出、音</a></li>
+          <li><a href="resources.html">リソース一覧</a></li>
+        </ul>
+      </div>
+      <div class="art">
+        <div class="wide">
+          <figure><img src="img/art-day.png" width="1920" height="1080" alt="開始用の昼の背景"><figcaption>背景 1920 × 1080</figcaption></figure>
+          <figure><img src="img/art-night.png" width="1920" height="1080" alt="開始用の夜の背景"></figure>
+        </div>
+        <figure class="portrait"><img src="img/art-idle.png" width="600" height="900" alt="開始用キャラクターの基本の表情"><figcaption>キャラクター 600 × 900</figcaption></figure>
+        <figure class="portrait"><img src="img/art-smile.png" width="600" height="900" alt="開始用キャラクターの笑顔"><figcaption>背景が透明な PNG</figcaption></figure>
+      </div>
+    </div>
+    <div class="role">
+      <div>
+        <h3>プログラマー</h3>
+        <p>ハンドラーを継承して演出を作ります。開始用のコードはすべて書き換えられます。</p>
+        <ul>
+          <li><a href="handlers.html">ハンドラーを作る</a></li>
+          <li><a href="runtime-api.html">ランタイム API</a></li>
+          <li><a href="custom-options.html">独自オプション</a></li>
+        </ul>
+      </div>
+      <figure><a href="img/editor-play.png"><img src="img/editor-play.png" width="1927" height="931" alt="Unity エディターのゲーム画面、ハンドラーが順に並んだヒエラルキー、インスペクター" loading="lazy"></a></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="install">
+  <div class="container">
+    <h2>空のプロジェクトから再生まで</h2>
+    <div class="install">
+      <ol>
+        <li>Package Manager の <strong>Install package from git URL</strong> に上のアドレスを入力します。</li>
+        <li>メニューの <strong>VisualWave &gt; Setup Project</strong> を選びます。ハンドラー、開始シーン、AI の設定が作られます。</li>
+        <li><code>VisualWaveStarter.unity</code> を開いて Play を押します。</li>
+      </ol>
+      <figure>
+        <a href="img/editor-project.png"><img src="img/editor-project.png" width="1927" height="931" alt="設定後、プロジェクトウィンドウにハンドラーのプレハブが作られた様子" loading="lazy"></a>
+        <figcaption>設定が終わった後のハンドラーフォルダー</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="container">
+    <h2>AI にマニュアルを持たせる</h2>
+    <p>設定のときに MCP サーバーも登録されます。AI がこのマニュアル（サーバー内は韓国語）を読み、使える番号を確認し、書いた台本をチェックします。</p>
+    <div class="ask">
+      <ul class="prompts">
+        <li>「カフェで悩みを打ち明けるシーンを書いて。」</li>
+        <li>「好感度が 3 以上なら秘密の選択肢を出して。」</li>
+        <li>「台本にエラーがないかチェックして。」</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">AI が使うツール</th><th scope="col">すること</th></tr></thead>
+          <tbody>
+            <tr><td><code>read_manual</code>, <code>search_manual</code></td><td>マニュアルを読む・探す</td></tr>
+            <tr><td><code>get_syntax</code></td><td>コマンドの文法を確認</td></tr>
+            <tr><td><code>list_resources</code>, <code>list_scenes</code></td><td>使える番号とシーンを確認</td></tr>
+            <tr><td><code>check_scripts</code></td><td>台本をチェック</td></tr>
+          </tbody>
+        </table>
+        <p><a href="ai-mcp.html">AIアシスタントの設定を見る</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-alt" id="manual">
+  <div class="container">
+    <h2>マニュアル</h2>
+    <ul class="index">
+<!-- manual-index -->
+    </ul>
+  </div>
+</section>
