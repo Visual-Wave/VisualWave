@@ -39,7 +39,15 @@ namespace VisualWave.EditorTools
             SessionState.SetBool(PendingKey, true);
             SessionState.SetBool(FontImportKey, false);
             AssetDatabase.Refresh();
-            EditorApplication.delayCall += Continue;
+            Schedule();
+        }
+
+        // Not delayCall: that is not invoked while the editor window is in the background,
+        // which left the setup half done whenever someone switched away during the compile.
+        private static void Schedule()
+        {
+            EditorApplication.update -= Continue;
+            EditorApplication.update += Continue;
         }
 
         [MenuItem("VisualWave/Install AI Server (MCP)", priority = 20)]
@@ -79,29 +87,30 @@ namespace VisualWave.EditorTools
         {
             if (SessionState.GetBool(PendingKey, false))
             {
-                EditorApplication.delayCall += Continue;
+                Schedule();
             }
         }
 
+        // Runs on every editor update until the setup can finish.
         private static void Continue()
         {
             if (!SessionState.GetBool(PendingKey, false))
             {
+                EditorApplication.update -= Continue;
                 return;
             }
 
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating || !EnsureTextMeshProResources())
+            // Scenes cannot be built in play mode, and the starter scripts have to be compiled first.
+            if (EditorApplication.isPlayingOrWillChangePlaymode
+                || EditorApplication.isCompiling
+                || EditorApplication.isUpdating
+                || !EnsureTextMeshProResources()
+                || StarterType("StarterGameDriver") == null)
             {
-                EditorApplication.delayCall += Continue;
                 return;
             }
 
-            // Not compiled yet: the domain reload calls this again.
-            if (StarterType("StarterGameDriver") == null)
-            {
-                return;
-            }
-
+            EditorApplication.update -= Continue;
             SessionState.SetBool(PendingKey, false);
             BuildPrefabs();
             BuildScene();
